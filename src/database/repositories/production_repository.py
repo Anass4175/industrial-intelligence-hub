@@ -10,6 +10,9 @@ from src.database.models import (
     DowntimeEvent,
     ProductionRecord,
     QualityRecord,
+    ProductionLine,
+    Product,
+    Shift,
 )
 from src.kpi_engine import ProductionKPIInput
 
@@ -38,6 +41,24 @@ def get_production_records(
         statement = statement.where(ProductionRecord.shift_id == shift_id)
 
     statement = statement.order_by(ProductionRecord.production_date)
+    return list(session.scalars(statement).all())
+
+
+def get_production_lines(session: Session) -> list[ProductionLine]:
+    """Fetch production lines visible in the tenant-scoped session."""
+    statement = select(ProductionLine).order_by(ProductionLine.code)
+    return list(session.scalars(statement).all())
+
+
+def get_products(session: Session) -> list[Product]:
+    """Fetch products visible in the tenant-scoped session."""
+    statement = select(Product).order_by(Product.code)
+    return list(session.scalars(statement).all())
+
+
+def get_shifts(session: Session) -> list[Shift]:
+    """Fetch shifts visible in the tenant-scoped session."""
+    statement = select(Shift).order_by(Shift.code)
     return list(session.scalars(statement).all())
 
 

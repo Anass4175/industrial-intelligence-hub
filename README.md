@@ -106,3 +106,17 @@ feuilles de synthèse, production, arrêts, qualité et définitions des KPI.
 `src.reporting.export_production_pdf` génère le rapport PDF correspondant.
 Les deux exports exigent la permission `EXPORT_REPORTS` et utilisent le
 contexte de session RLS de l'organisation authentifiée.
+
+## Interface Streamlit
+
+L'interface en français utilise l'authentification de développement et les
+comptes de démonstration créés par le seed. Après avoir appliqué les migrations
+et chargé les données synthétiques, lancez-la avec :
+
+```powershell
+streamlit run app/main.py
+```
+
+Les pages Vue d’ensemble, Production et Qualité sont affichées selon les
+permissions du rôle connecté. La vue d’ensemble propose les exports Excel et
+PDF lorsque le rôle possède la permission `EXPORT_REPORTS`.
