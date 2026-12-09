@@ -31,3 +31,18 @@ pytest tests/integration/test_db_connection.py -v
 
 Le test vérifie la connexion configurée et confirme que PostgreSQL renvoie
 l'utilisateur `iih_app` et la base `iih`.
+
+## Migrations Alembic
+
+La configuration Alembic se trouve à la racine du projet. Elle utilise
+`MIGRATION_DATABASE_URL` depuis `.env`, avec le rôle `iih_migrator`, distinct
+du rôle applicatif.
+
+Pour consulter l'état des migrations et les révisions disponibles :
+
+```powershell
+alembic current
+alembic heads
+```
+
+Aucune révision n'est créée pour le moment.
