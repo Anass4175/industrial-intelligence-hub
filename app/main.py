@@ -91,6 +91,31 @@ if has_permission(user_context.role, Permission.VIEW_QUALITY_KPIS):
             icon=":material/verified:",
         )
     )
+if has_permission(user_context.role, Permission.IMPORT_DATA):
+    pages.append(
+        st.Page(
+            "pages/04_data_import.py",
+            title="Import des données",
+            icon=":material/upload_file:",
+        )
+    )
+if has_permission(
+    user_context.role, Permission.IMPORT_DATA
+) or has_permission(user_context.role, Permission.DELETE_IMPORT_BATCHES):
+    pages.append(
+        st.Page(
+            "pages/05_import_history.py",
+            title="Historique des imports",
+            icon=":material/history:",
+        )
+    )
+pages.append(
+    st.Page(
+        "pages/06_settings.py",
+        title="Paramètres",
+        icon=":material/settings:",
+    )
+)
 
 if not pages:
     st.info("Aucune page d’analyse n’est autorisée pour ce rôle.")

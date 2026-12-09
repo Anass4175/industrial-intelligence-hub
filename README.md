@@ -117,6 +117,9 @@ et chargé les données synthétiques, lancez-la avec :
 streamlit run app/main.py
 ```
 
-Les pages Vue d’ensemble, Production et Qualité sont affichées selon les
-permissions du rôle connecté. La vue d’ensemble propose les exports Excel et
-PDF lorsque le rôle possède la permission `EXPORT_REPORTS`.
+Les pages Vue d’ensemble, Production, Qualité, Import des données et Historique
+des imports sont filtrées selon les permissions du rôle connecté. Les
+Paramètres de l’organisation sont consultables par les utilisateurs connectés;
+la création de lignes et de produits requiert `MANAGE_PRODUCTION_LINES`. La vue
+d’ensemble propose les exports Excel et PDF lorsque le rôle possède la
+permission `EXPORT_REPORTS`.
