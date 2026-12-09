@@ -15,8 +15,17 @@ from sqlalchemy.orm import Session
 from src.analytics.production_analytics import analyze_production_period
 from src.config.settings import settings
 from src.database.connection import tenant_session
-from src.database.models import Organization, Product, ProductionLine, ProductionRecord, Shift
-from src.ingestion.column_mapping import STANDARD_PRODUCTION_FIELDS, apply_column_mapping
+from src.database.models import (
+    Organization,
+    Product,
+    ProductionLine,
+    ProductionRecord,
+    Shift,
+)
+from src.ingestion.column_mapping import (
+    STANDARD_PRODUCTION_FIELDS,
+    apply_column_mapping,
+)
 from src.ingestion.file_parser import parse_file
 from src.ingestion.validation import validate_production_data
 
