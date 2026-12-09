@@ -98,3 +98,11 @@ restent filtrés par tenant; un lot annulé peut être réimporté.
 `AUTH_MODE=development` hors production; il exige un utilisateur, une adhésion
 et une organisation actifs. Les événements d'authentification sont journalisés
 sans inclure d'identifiants secrets.
+
+## Exports Excel et PDF
+
+`src.reporting.export_production_excel` génère un classeur XLSX avec les
+feuilles de synthèse, production, arrêts, qualité et définitions des KPI.
+`src.reporting.export_production_pdf` génère le rapport PDF correspondant.
+Les deux exports exigent la permission `EXPORT_REPORTS` et utilisent le
+contexte de session RLS de l'organisation authentifiée.
