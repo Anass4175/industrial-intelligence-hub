@@ -45,4 +45,20 @@ alembic current
 alembic heads
 ```
 
-Aucune révision n'est créée pour le moment.
+Appliquez les migrations avant d'exécuter l'application ou les tests :
+
+```powershell
+alembic upgrade head
+```
+
+## Données synthétiques de développement
+
+Après avoir appliqué les migrations, créez les deux organisations de
+démonstration et leurs données de production avec :
+
+```powershell
+python -m database.seed.dev_seed
+```
+
+La commande utilise `MIGRATION_DATABASE_URL`, peut être relancée sans dupliquer
+les données et refuse de s'exécuter lorsque `APP_ENV=production`.
