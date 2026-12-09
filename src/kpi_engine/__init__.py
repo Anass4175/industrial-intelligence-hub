@@ -6,10 +6,12 @@ from src.kpi_engine.production import (
     ProductionKPIInput,
     calculate_production_kpis,
 )
+from src.kpi_engine.quality import calculate_rejection_rate
 
 __all__ = [
     "KPIResult",
     "ProductionKPIInput",
     "aggregate_production_kpis",
     "calculate_production_kpis",
+    "calculate_rejection_rate",
 ]

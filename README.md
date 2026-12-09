@@ -69,3 +69,11 @@ Le module pur `src.kpi_engine` expose `ProductionKPIInput`,
 `calculate_production_kpis` et `aggregate_production_kpis`. Il valide les
 données de production et calcule les pourcentages de disponibilité, performance,
 qualité et TRS sans dépendre de SQLAlchemy ni de Streamlit.
+
+## Analyses de production
+
+Les fonctions de `src.database.repositories` prennent une session issue de
+`tenant_session` et proposent des filtres par période et ligne. La fonction
+`src.analytics.production_analytics.analyze_production_period` retourne les
+KPI agrégés et un Pareto des durées d'arrêt par catégorie. Le taux de rebut est
+disponible via `src.kpi_engine.quality.calculate_rejection_rate`.
