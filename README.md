@@ -62,3 +62,10 @@ python -m database.seed.dev_seed
 
 La commande utilise `MIGRATION_DATABASE_URL`, peut être relancée sans dupliquer
 les données et refuse de s'exécuter lorsque `APP_ENV=production`.
+
+## Moteur KPI de production
+
+Le module pur `src.kpi_engine` expose `ProductionKPIInput`,
+`calculate_production_kpis` et `aggregate_production_kpis`. Il valide les
+données de production et calcule les pourcentages de disponibilité, performance,
+qualité et TRS sans dépendre de SQLAlchemy ni de Streamlit.
