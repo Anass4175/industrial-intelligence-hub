@@ -123,3 +123,26 @@ Paramètres de l’organisation sont consultables par les utilisateurs connecté
 la création de lignes et de produits requiert `MANAGE_PRODUCTION_LINES`. La vue
 d’ensemble propose les exports Excel et PDF lorsque le rôle possède la
 permission `EXPORT_REPORTS`.
+
+## Exécution avec Docker Compose
+
+Docker Compose démarre PostgreSQL 16 sur le port hôte `5434` et l’application
+Streamlit sur `8501`. Les identifiants définis dans `docker-compose.yml` et
+`database/docker-init/01-init-roles.sql` sont réservés au développement local;
+ne les réutilisez pas dans un environnement partagé ou de production.
+
+Construisez et démarrez les services avec :
+
+```powershell
+docker compose up --build
+```
+
+Ouvrez ensuite <http://localhost:8501>. Le service applicatif attend que
+PostgreSQL soit sain, applique les migrations Alembic, puis lance Streamlit.
+Pour charger les données synthétiques dans la base du conteneur :
+
+```powershell
+docker compose exec app python -m database.seed.dev_seed
+```
+
+Les données PostgreSQL sont conservées dans le volume `postgres_data`.

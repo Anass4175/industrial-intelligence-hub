@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: iih
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d iih"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+          --health-start-period 5s
+    env:
+      APP_ENV: development
+      APP_NAME: Industrial Intelligence Hub
+      DATABASE_URL: postgresql+psycopg://iih_app:iih_app_dev@localhost:5432/iih
+      MIGRATION_DATABASE_URL: postgresql+psycopg://iih_migrator:iih_migrator_dev@localhost:5432/iih
+      AUTH_MODE: development
+      MAX_UPLOAD_SIZE_MB: "20"
+      DEFAULT_TIMEZONE: UTC
+      LOG_LEVEL: INFO
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip install ruff
+
+      - name: Initialize PostgreSQL roles
+        run: psql -h localhost -U postgres -d iih -v ON_ERROR_STOP=1 -f database/docker-init/01-init-roles.sql
+        env:
+          PGPASSWORD: postgres
+
+      - name: Apply database migrations
+        run: alembic upgrade head
+
+      - name: Lint
+        run: ruff check src app tests database
+
+      - name: Test
+        run: pytest -v
