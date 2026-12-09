@@ -4,7 +4,7 @@ from datetime import date
 from typing import Any
 
 import pandas as pd
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from src.cleaning.normalization import (
     normalize_code,
@@ -34,6 +34,7 @@ class ValidationReport(BaseModel):
     valid_rows: list[dict[str, Any]]
     rejected_rows: list[dict[str, Any]]
     errors: list[ValidationErrorDetail]
+    valid_row_numbers: list[int] = Field(default_factory=list)
 
 
 _FLOAT_FIELDS = (
@@ -94,6 +95,7 @@ def validate_production_data(
     allowed_lines = {normalize_code(code) for code in authorized_production_line_codes}
     allowed_products = {normalize_code(code) for code in authorized_product_codes}
     valid_rows: list[dict[str, Any]] = []
+    valid_row_numbers: list[int] = []
     rejected_rows: list[dict[str, Any]] = []
     seen_business_keys: set[tuple[date, str, str, str | None]] = set()
 
@@ -272,10 +274,12 @@ def validate_production_data(
             errors.extend(row_errors)
         else:
             valid_rows.append(normalized)
+            valid_row_numbers.append(row_number)
 
     return ValidationReport(
         total_rows=len(dataframe),
         valid_rows=valid_rows,
         rejected_rows=rejected_rows,
         errors=errors,
+        valid_row_numbers=valid_row_numbers,
     )

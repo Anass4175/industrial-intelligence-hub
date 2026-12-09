@@ -85,3 +85,7 @@ vérifie le format et la taille, puis retourne le DataFrame et son empreinte
 SHA-256. `apply_column_mapping` associe les en-têtes du fichier aux champs
 standard de production; `validate_production_data` retourne les lignes
 normalisées et les erreurs structurées avant tout traitement ultérieur.
+
+Les fichiers validés peuvent être enregistrés de manière transactionnelle avec
+`src.ingestion.import_service.import_production_file`. Les lots et erreurs
+restent filtrés par tenant; un lot annulé peut être réimporté.

@@ -194,8 +194,12 @@ class ImportBatch(Base):
 
     __tablename__ = "import_batches"
     __table_args__ = (
-        UniqueConstraint(
-            "organization_id", "file_hash", name="uq_import_batches_organization_file_hash"
+        Index(
+            "uq_import_batches_organization_file_hash",
+            "organization_id",
+            "file_hash",
+            unique=True,
+            postgresql_where=text("status <> 'cancelled'"),
         ),
         UniqueConstraint(
             "organization_id", "id", name="uq_import_batches_organization_id"
