@@ -77,3 +77,11 @@ Les fonctions de `src.database.repositories` prennent une session issue de
 `src.analytics.production_analytics.analyze_production_period` retourne les
 KPI agrégés et un Pareto des durées d'arrêt par catégorie. Le taux de rebut est
 disponible via `src.kpi_engine.quality.calculate_rejection_rate`.
+
+## Ingestion CSV/XLSX
+
+`src.ingestion.file_parser.parse_file` accepte les octets et le nom du fichier,
+vérifie le format et la taille, puis retourne le DataFrame et son empreinte
+SHA-256. `apply_column_mapping` associe les en-têtes du fichier aux champs
+standard de production; `validate_production_data` retourne les lignes
+normalisées et les erreurs structurées avant tout traitement ultérieur.
