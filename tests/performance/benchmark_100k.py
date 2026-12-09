@@ -6,7 +6,7 @@ import csv
 import io
 import time
 import uuid
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
 
 from sqlalchemy import create_engine, delete, insert
@@ -107,7 +107,7 @@ def main() -> None:
     migrator_engine = create_engine(settings.migration_database_url)
     _cleanup_benchmark_org(migrator_engine)
 
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     org_id = uuid.uuid4()
     line_ids: dict[str, uuid.UUID] = {}
     product_ids: dict[str, uuid.UUID] = {}
