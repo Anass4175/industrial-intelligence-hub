@@ -89,3 +89,12 @@ normalisées et les erreurs structurées avant tout traitement ultérieur.
 Les fichiers validés peuvent être enregistrés de manière transactionnelle avec
 `src.ingestion.import_service.import_production_file`. Les lots et erreurs
 restent filtrés par tenant; un lot annulé peut être réimporté.
+
+## Authentification et permissions
+
+`src.auth.permissions` expose les rôles et permissions RBAC du SRS ainsi que
+`has_permission` et `require_permission`. Le mode de connexion local
+`src.auth.authentication.authenticate_development_user` est réservé à
+`AUTH_MODE=development` hors production; il exige un utilisateur, une adhésion
+et une organisation actifs. Les événements d'authentification sont journalisés
+sans inclure d'identifiants secrets.
