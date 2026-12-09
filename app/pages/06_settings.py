@@ -10,10 +10,9 @@ from src.database.repositories import (
     create_product,
     create_production_line,
     get_organization,
-    get_products,
     get_production_lines,
+    get_products,
 )
-
 
 user_context = st.session_state.get("iih_user_context")
 if not isinstance(user_context, AuthenticatedUserContext):

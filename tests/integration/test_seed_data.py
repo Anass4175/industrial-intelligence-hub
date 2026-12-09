@@ -12,9 +12,9 @@ from src.database.connection import tenant_session
 from src.database.models import (
     DowntimeEvent,
     Organization,
+    Product,
     ProductionLine,
     ProductionRecord,
-    Product,
     QualityRecord,
     Shift,
 )

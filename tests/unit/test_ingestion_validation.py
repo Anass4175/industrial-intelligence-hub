@@ -10,8 +10,8 @@ from openpyxl import Workbook
 
 from src.config.settings import settings
 from src.ingestion.column_mapping import (
-    ColumnMappingError,
     REQUIRED_PRODUCTION_FIELDS,
+    ColumnMappingError,
     apply_column_mapping,
 )
 from src.ingestion.file_parser import (
@@ -54,7 +54,7 @@ def _error_codes(dataframe: pd.DataFrame) -> set[str]:
 
 def test_parse_csv_and_build_preview() -> None:
     file_bytes = (
-        "Date;Quantité\n2025-06-02;10\n2025-06-03;\n".encode("utf-8")
+        "Date;Quantité\n2025-06-02;10\n2025-06-03;\n".encode()
     )
     parsed = parse_file(file_bytes, "production.csv")
     preview = build_file_preview(parsed.dataframe, max_rows=1)

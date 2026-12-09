@@ -1,8 +1,8 @@
 """Authentication and role-based authorization."""
 
 from src.auth.authentication import (
-    AuthenticationError,
     AuthenticatedUserContext,
+    AuthenticationError,
     authenticate_development_user,
 )
 from src.auth.permissions import (
@@ -14,8 +14,8 @@ from src.auth.permissions import (
 )
 
 __all__ = [
-    "AuthenticationError",
     "AuthenticatedUserContext",
+    "AuthenticationError",
     "Permission",
     "PermissionDeniedError",
     "Role",

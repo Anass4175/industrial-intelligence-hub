@@ -9,11 +9,11 @@ import streamlit as st
 from src.auth.authentication import AuthenticatedUserContext
 from src.auth.permissions import Permission, has_permission
 from src.database.connection import tenant_session
-from src.database.repositories import get_products, get_production_lines
+from src.database.repositories import get_production_lines, get_products
 from src.ingestion.column_mapping import (
-    ColumnMappingError,
     REQUIRED_PRODUCTION_FIELDS,
     STANDARD_PRODUCTION_FIELDS,
+    ColumnMappingError,
     apply_column_mapping,
 )
 from src.ingestion.file_parser import (
@@ -26,7 +26,6 @@ from src.ingestion.import_service import (
     import_production_file,
 )
 from src.ingestion.validation import validate_production_data
-
 
 user_context = st.session_state.get("iih_user_context")
 if not isinstance(user_context, AuthenticatedUserContext):

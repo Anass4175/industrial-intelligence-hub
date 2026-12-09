@@ -17,7 +17,6 @@ from src.database.repositories import (
 )
 from src.kpi_engine import aggregate_production_kpis
 
-
 user_context = st.session_state.get("iih_user_context")
 if not isinstance(user_context, AuthenticatedUserContext):
     st.error("Veuillez vous connecter pour consulter cette page.")

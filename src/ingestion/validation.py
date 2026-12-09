@@ -231,20 +231,19 @@ def validate_production_data(
                     )
                 )
 
-        if all(field in normalized for field in _INTEGER_FIELDS):
-            if (
-                normalized["good_quantity"] + normalized["rejected_quantity"]
-                != normalized["total_quantity"]
-            ):
-                row_errors.append(
-                    _error(
-                        row_number,
-                        None,
-                        "E007",
-                        "Les quantités bonnes et rejetées doivent totaliser la "
-                        "quantité produite.",
-                    )
+        if all(field in normalized for field in _INTEGER_FIELDS) and (
+            normalized["good_quantity"] + normalized["rejected_quantity"]
+            != normalized["total_quantity"]
+        ):
+            row_errors.append(
+                _error(
+                    row_number,
+                    None,
+                    "E007",
+                    "Les quantités bonnes et rejetées doivent totaliser la "
+                    "quantité produite.",
                 )
+            )
 
         if all(
             field in normalized

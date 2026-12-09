@@ -1,7 +1,7 @@
 """Transactional import services for production CSV and XLSX files."""
 
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
@@ -16,9 +16,9 @@ from src.database.connection import tenant_session
 from src.database.models import (
     ImportBatch,
     ImportError,
+    Product,
     ProductionLine,
     ProductionRecord,
-    Product,
     Shift,
 )
 from src.ingestion.column_mapping import ColumnMappingError, apply_column_mapping
@@ -248,7 +248,7 @@ def import_production_file(
                 total_rows=report.total_rows,
                 accepted_rows=0 if failed else len(report.valid_rows),
                 rejected_rows=rejected_rows,
-                completed_at=datetime.now(timezone.utc),
+                completed_at=datetime.now(UTC),
             )
             session.add(batch)
             session.flush()

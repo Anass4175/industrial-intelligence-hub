@@ -1,6 +1,6 @@
 """Create deterministic synthetic data for local development."""
 
-from datetime import date, datetime, time, timedelta, timezone
+from datetime import UTC, date, datetime, time, timedelta
 from decimal import Decimal
 from typing import Any, TypeVar
 
@@ -13,9 +13,9 @@ from src.database.models import (
     DowntimeEvent,
     Membership,
     Organization,
+    Product,
     ProductionLine,
     ProductionRecord,
-    Product,
     QualityRecord,
     Shift,
     User,
@@ -309,7 +309,7 @@ def seed_development_data() -> SeedSummary:
                 for record_index, category, is_planned, event_start, duration in downtime_specs:
                     record = records[slug][record_index]
                     start_time = datetime.combine(
-                        record.production_date, event_start, tzinfo=timezone.utc
+                        record.production_date, event_start, tzinfo=UTC
                     )
                     _get_or_create(
                         session,

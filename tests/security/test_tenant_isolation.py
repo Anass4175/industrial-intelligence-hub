@@ -146,17 +146,18 @@ def test_tenant_session_only_reads_its_own_production_lines(
 def test_tenant_session_cannot_insert_for_another_organization(
     tenant_data: TenantData,
 ) -> None:
-    with pytest.raises(DBAPIError) as error:
-        with tenant_session(tenant_data.organization_a_id) as session:
-            session.add(
-                ProductionLine(
-                    organization_id=tenant_data.organization_b_id,
-                    code="RLS-CROSS-TENANT",
-                    name="Cross-Tenant Insert",
-                    status="active",
-                )
+    with pytest.raises(DBAPIError) as error, tenant_session(
+        tenant_data.organization_a_id
+    ) as session:
+        session.add(
+            ProductionLine(
+                organization_id=tenant_data.organization_b_id,
+                code="RLS-CROSS-TENANT",
+                name="Cross-Tenant Insert",
+                status="active",
             )
-            session.flush()
+        )
+        session.flush()
 
     _assert_rls_violation(error.value)
 

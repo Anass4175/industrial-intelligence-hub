@@ -5,16 +5,15 @@ Revises: c4b9bbd7952e
 Create Date: 2026-12-09 04:33:03.992380
 
 """
-from typing import Sequence, Union
+from collections.abc import Sequence
 
 from alembic import op
 
-
 # revision identifiers, used by Alembic.
 revision: str = '8afc05d3b385'
-down_revision: Union[str, Sequence[str], None] = 'c4b9bbd7952e'
-branch_labels: Union[str, Sequence[str], None] = None
-depends_on: Union[str, Sequence[str], None] = None
+down_revision: str | Sequence[str] | None = 'c4b9bbd7952e'
+branch_labels: str | Sequence[str] | None = None
+depends_on: str | Sequence[str] | None = None
 
 TENANT_TABLES = (
     "memberships",

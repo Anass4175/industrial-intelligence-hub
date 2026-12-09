@@ -1,7 +1,7 @@
 """V1 SQLAlchemy models for the Industrial Intelligence Hub."""
 
 import uuid
-from datetime import date, datetime, time, timezone
+from datetime import UTC, date, datetime, time
 from decimal import Decimal
 
 from sqlalchemy import (
@@ -29,7 +29,7 @@ from src.database.connection import Base
 
 def _utc_now() -> datetime:
     """Return the current UTC time as a timezone-aware datetime."""
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 class Organization(Base):

@@ -8,10 +8,10 @@ from sqlalchemy.orm import Session
 
 from src.database.models import (
     DowntimeEvent,
+    Product,
+    ProductionLine,
     ProductionRecord,
     QualityRecord,
-    ProductionLine,
-    Product,
     Shift,
 )
 from src.kpi_engine import ProductionKPIInput

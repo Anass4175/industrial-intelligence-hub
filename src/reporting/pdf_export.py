@@ -1,6 +1,6 @@
 """Generate tenant-scoped production reports as PDF documents."""
 
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from io import BytesIO
 from uuid import UUID
 from xml.sax.saxutils import escape
@@ -8,7 +8,7 @@ from xml.sax.saxutils import escape
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER
 from reportlab.lib.pagesizes import A4
-from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import mm
 from reportlab.platypus import (
     Paragraph,
@@ -122,7 +122,7 @@ def export_production_pdf(
 
     period = f"{start_date or 'Toutes dates'} - {end_date or 'Toutes dates'}"
     line_filter = str(production_line_id) if production_line_id else "Toutes les lignes"
-    generated_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    generated_at = datetime.now(UTC).isoformat(timespec="seconds")
     story = [
         _safe_paragraph(user_context.organization_name, title_style),
         _safe_paragraph("Rapport de production", heading_style),

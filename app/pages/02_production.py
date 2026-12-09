@@ -9,7 +9,6 @@ from app.components.kpi_cards import render_kpi_cards
 from src.analytics.pareto import compute_pareto
 from src.auth.authentication import AuthenticatedUserContext
 from src.database.connection import tenant_session
-from src.database.models import ProductionRecord
 from src.database.repositories import (
     get_downtime_events,
     get_production_lines,
@@ -19,7 +18,6 @@ from src.database.repositories import (
     to_kpi_inputs,
 )
 from src.kpi_engine import aggregate_production_kpis, calculate_production_kpis
-
 
 user_context = st.session_state.get("iih_user_context")
 if not isinstance(user_context, AuthenticatedUserContext):

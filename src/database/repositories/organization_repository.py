@@ -10,8 +10,8 @@ from sqlalchemy.orm import Session
 from src.cleaning.normalization import normalize_code
 from src.database.models import (
     Organization,
-    ProductionLine,
     Product,
+    ProductionLine,
 )
 
 
@@ -81,7 +81,7 @@ def create_product(
     organization_id: UUID,
     code: str,
     name: str,
-    ideal_cycle_time_seconds: Decimal | float | int,
+    ideal_cycle_time_seconds: Decimal | float,
     unit_of_measure: str = "piece",
 ) -> Product:
     """Create an active product with a positive ideal cycle time."""

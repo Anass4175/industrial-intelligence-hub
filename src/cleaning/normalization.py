@@ -1,6 +1,5 @@
 """Normalize common date, numeric, and text values from imports."""
 
-import math
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 
@@ -51,7 +50,7 @@ def _parse_decimal(value: object) -> Decimal:
     if value is None or pd.isna(value):
         raise ValueError("La valeur numérique est manquante.")
     if isinstance(value, bool):
-        raise ValueError("Une valeur booléenne n'est pas un nombre valide.")
+        raise TypeError("Une valeur booléenne n'est pas un nombre valide.")
     if isinstance(value, Decimal):
         number = value
     else:

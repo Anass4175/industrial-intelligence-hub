@@ -12,7 +12,6 @@ from src.ingestion.import_service import (
     list_import_batches,
 )
 
-
 user_context = st.session_state.get("iih_user_context")
 if not isinstance(user_context, AuthenticatedUserContext):
     st.error("Veuillez vous connecter pour consulter l’historique des imports.")

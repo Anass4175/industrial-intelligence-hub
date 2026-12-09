@@ -8,7 +8,7 @@ from sqlalchemy import delete
 from database.seed.dev_seed import seed_development_data
 from src.auth.authentication import authenticate_development_user
 from src.database.connection import tenant_session
-from src.database.models import ProductionLine, Product
+from src.database.models import Product, ProductionLine
 from src.database.repositories import (
     DuplicateReferenceCodeError,
     create_product,
@@ -44,24 +44,26 @@ def test_tenant_can_create_and_read_organization_references() -> None:
             assert product.status == "active"
             assert float(product.ideal_cycle_time_seconds) == 2.5
 
-        with pytest.raises(DuplicateReferenceCodeError):
-            with tenant_session(user_context.organization_id) as session:
-                create_production_line(
-                    session,
-                    user_context.organization_id,
-                    unique_code,
-                    "Code déjà utilisé",
-                )
+        with pytest.raises(DuplicateReferenceCodeError), tenant_session(
+            user_context.organization_id
+        ) as session:
+            create_production_line(
+                session,
+                user_context.organization_id,
+                unique_code,
+                "Code déjà utilisé",
+            )
 
-        with pytest.raises(ValueError, match="strictement positif"):
-            with tenant_session(user_context.organization_id) as session:
-                create_product(
-                    session,
-                    user_context.organization_id,
-                    f"{unique_code}-ZERO",
-                    "Cycle invalide",
-                    0,
-                )
+        with pytest.raises(ValueError, match="strictement positif"), tenant_session(
+            user_context.organization_id
+        ) as session:
+            create_product(
+                session,
+                user_context.organization_id,
+                f"{unique_code}-ZERO",
+                "Cycle invalide",
+                0,
+            )
     finally:
         with tenant_session(user_context.organization_id) as session:
             session.execute(

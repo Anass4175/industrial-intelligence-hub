@@ -1,6 +1,6 @@
 """Generate tenant-scoped production reports as Excel workbooks."""
 
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from io import BytesIO
 from uuid import UUID
 
@@ -14,9 +14,8 @@ from src.auth.authentication import AuthenticatedUserContext
 from src.auth.permissions import Permission, require_permission
 from src.database.connection import tenant_session
 from src.database.models import (
-    ProductionLine,
-    ProductionRecord,
     Product,
+    ProductionLine,
     Shift,
 )
 from src.database.repositories.production_repository import (
@@ -195,7 +194,7 @@ def export_production_excel(
         ]
     )
     summary.append(["Filtre ligne", line_filter])
-    summary.append(["Généré le", _format_timestamp(datetime.now(timezone.utc))])
+    summary.append(["Généré le", _format_timestamp(datetime.now(UTC))])
     summary.append([])
     summary.append(["Indicateur", "Valeur"])
     for label, value in (

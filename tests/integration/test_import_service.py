@@ -1,8 +1,8 @@
 """PostgreSQL integration tests for transactional production imports."""
 
+from collections.abc import Iterator
 from dataclasses import dataclass
 from io import BytesIO
-from collections.abc import Iterator
 from uuid import UUID, uuid4
 
 import pytest
@@ -15,9 +15,9 @@ from src.database.connection import tenant_session
 from src.database.models import (
     ImportBatch,
     Organization,
+    Product,
     ProductionLine,
     ProductionRecord,
-    Product,
     Shift,
     User,
 )
@@ -157,7 +157,7 @@ def _csv_bytes(tenant: ImportTenant, *, date: str = "2026-01-15") -> bytes:
         "rejected_quantity,ideal_cycle_time_seconds,shift_code\n"
         f"{date},{tenant.line_code},{tenant.product_code},480,30,15,"
         f"1000,980,20,5,{tenant.shift_code}\n"
-    ).encode("utf-8")
+    ).encode()
 
 
 def _xlsx_bytes(tenant: ImportTenant) -> bytes:

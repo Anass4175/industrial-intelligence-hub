@@ -11,13 +11,12 @@ import streamlit as st
 
 from app.components.sidebar import render_sidebar
 from src.auth.authentication import (
-    AuthenticationError,
     AuthenticatedUserContext,
+    AuthenticationError,
     authenticate_development_user,
 )
 from src.auth.permissions import Permission, has_permission
 from src.config.settings import settings
-
 
 st.set_page_config(page_title="Industrial Intelligence Hub", layout="wide")
 

@@ -8,7 +8,7 @@ import streamlit as st
 
 from src.auth.authentication import AuthenticatedUserContext
 from src.database.connection import tenant_session
-from src.database.repositories import get_products, get_production_lines, get_shifts
+from src.database.repositories import get_production_lines, get_products, get_shifts
 
 
 class ProductionFilters(TypedDict):
